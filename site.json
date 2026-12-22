@@ -1,0 +1,10 @@
+{
+  "description": "Explore artisan cakes, build a custom two-flavor cake, browse desserts for special occasions, and send an order to a Ukrainian cake studio.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
