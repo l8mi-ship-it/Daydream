@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Fleur+De+Leah&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #23160E;
+  --color-rose: #E8B6B9;
+  --color-mist: #9BBCB7;
+  --font-mono: 'PT Mono', monospace;
+  --font-display: 'Fleur De Leah', 'Oranienbaum', cursive;
+}
+
+@keyframes letter-away {
+  to { transform: translateY(85%); opacity: 0; }
+}
+
+@keyframes seal-letter {
+  from { transform: rotateX(180deg); }
+  to { transform: rotateX(0); }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body { @apply bg-ink text-rose font-mono text-sm; }
+  h1, h2, h3 { @apply font-display font-normal; }
+  button:not(:disabled) { cursor: pointer; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
